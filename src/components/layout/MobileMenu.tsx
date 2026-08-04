@@ -57,7 +57,7 @@ export default function MobileMenu({
 
             <div className="mt-6 flex flex-col gap-3">
               <Link
-                href="/login"
+                href="auth/login"
                 className="rounded-lg border px-4 py-3 text-center"
                 onClick={closeMenu}
               >
