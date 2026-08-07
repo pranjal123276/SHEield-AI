@@ -1,44 +1,40 @@
-import Container from "@/components/layout/Container";
-import PrimaryButton from "@/components/common/PrimaryButton";
-import SecondaryButton from "@/components/common/SecondaryButton";
-import { ArrowRight, Shield } from "lucide-react";
-import FadeIn from "@/components/common/FadeIn";
+"use client";
+
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 export default function CTA() {
   return (
-    <section className="py-24">
-        <FadeIn delay={0.3}>
-      <Container>
-        <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-cyan-600 to-blue-500 p-12 text-white shadow-2xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex rounded-full bg-white/20 p-4">
-              <Shield size={36} />
-            </div>
+    <section className="bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-20 text-center text-white">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="text-4xl font-bold md:text-5xl">
+          Your Safety Starts Today
+        </h2>
 
-            <h2 className="text-4xl font-bold md:text-5xl">
-              Your Safety Starts Today
-            </h2>
+        <p className="mx-auto mt-6 max-w-3xl text-lg md:text-xl">
+          Join thousands of women who are preparing, learning, and staying
+          protected with AI-powered safety features.
+        </p>
 
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-blue-100">
-              Join thousands of women who are preparing, learning, and staying
-              protected with AI-powered safety features.
-            </p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          {/* Get Started */}
+          <Link
+            href="/auth/login"
+            className="rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700"
+          >
+            Get Started
+          </Link>
 
-            <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-              <PrimaryButton href="/signup">
-                Get Started
-              </PrimaryButton>
-
-              <SecondaryButton href="/features">
-                <>
-                  Explore Features
-                  <ArrowRight className="ml-2" size={18} />
-                </>
-              </SecondaryButton>
-            </div>
-          </div>
+          {/* Explore Features */}
+          <Link
+            href="/#features"
+            className="flex items-center gap-2 rounded-xl border border-white px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-blue-600"
+          >
+            Explore Features
+            <ArrowRight size={20} />
+          </Link>
         </div>
-      </Container>
-      </FadeIn>
+      </div>
     </section>
   );
 }
