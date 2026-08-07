@@ -22,7 +22,9 @@ export default function HomePage() {
       <main>
         <Hero />
         <AIShowcase />
-        <Features />
+         <section id="features">
+          <Features />
+        </section>
         <HowItWorks />
         <SmartSOS />
         <TrustedCircle />
@@ -32,7 +34,9 @@ export default function HomePage() {
         <WhyChooseUs />
         <Testimonials />
         <FAQ />
-        <CTA />
+        <section id="contact">
+            <CTA />
+        </section>
       </main>
        <Footer />
     </>

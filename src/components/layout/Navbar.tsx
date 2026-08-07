@@ -37,12 +37,7 @@ export default function Navbar() {
               Features
             </Link>
 
-            <Link
-              href="/#about"
-              className="transition hover:text-blue-600"
-            >
-              About
-            </Link>
+          
 
             <Link
               href="/#contact"

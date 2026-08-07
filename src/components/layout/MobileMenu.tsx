@@ -23,54 +23,51 @@ export default function MobileMenu({
           className="absolute left-0 top-full w-full border-t bg-white shadow-lg md:hidden"
         >
           <nav className="flex flex-col p-6">
+
             <Link
               href="/"
               onClick={closeMenu}
-              className="py-3"
+              className="py-3 font-medium hover:text-blue-600"
             >
               Home
             </Link>
 
             <Link
-              href="/features"
+              href="/#features"
               onClick={closeMenu}
-              className="py-3"
+              className="py-3 font-medium hover:text-blue-600"
             >
               Features
             </Link>
 
-            <Link
-              href="/about"
-              onClick={closeMenu}
-              className="py-3"
-            >
-              About
-            </Link>
+            
 
             <Link
-              href="/contact"
+              href="/#contact"
               onClick={closeMenu}
-              className="py-3"
+              className="py-3 font-medium hover:text-blue-600"
             >
               Contact
             </Link>
 
             <div className="mt-6 flex flex-col gap-3">
+
               <Link
-                href="auth/login"
-                className="rounded-lg border px-4 py-3 text-center"
+                href="/auth/login"
                 onClick={closeMenu}
+                className="rounded-lg border border-slate-200 px-4 py-3 text-center font-medium hover:bg-slate-100"
               >
                 Login
               </Link>
 
               <Link
-                href="/signup"
-                className="rounded-lg bg-blue-600 px-4 py-3 text-center text-white"
+                href="/auth/login"
                 onClick={closeMenu}
+                className="rounded-lg bg-blue-600 px-4 py-3 text-center font-medium text-white hover:bg-blue-700"
               >
                 Get Started
               </Link>
+
             </div>
           </nav>
         </motion.div>
