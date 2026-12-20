@@ -3,9 +3,12 @@ import { Shield } from "lucide-react";
 
 export default function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2">
-      <div className="rounded-xl bg-blue-600 p-2 text-white">
-        <Shield size={22} />
+    <Link
+      href="/"
+      className="flex items-center gap-3"
+    >
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600">
+        <Shield className="text-white" size={22} />
       </div>
 
       <div>

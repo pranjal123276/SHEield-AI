@@ -17,9 +17,7 @@ export default function Navbar() {
         <div className="flex h-20 items-center justify-between">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Logo />
-          </Link>
+          <Logo />
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-8 md:flex">

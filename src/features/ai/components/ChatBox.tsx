@@ -17,23 +17,35 @@ export default function ChatBox() {
     addAssistantMessage,
   } = useAIChat();
 
-  async function handleSend(text: string) {
-    addUserMessage(text);
+  
+async function handleSend(text: string) {
+  if (loading || !text.trim()) return;
 
-    setLoading(true);
+  addUserMessage(text);
+  setLoading(true);
 
-    try {
-      const reply = await askAI(text);
+  try {
+    const history = messages.map((message) => ({
+      role: message.role === "assistant" ? "model" as const : "user" as const,
+      text: message.text,
+    }));
 
-      addAssistantMessage(reply);
-    } catch {
-  addAssistantMessage(
-    "Sorry, I couldn't process your request right now."
-  );
-    }
+    const reply = await askAI(text, history);
 
+    addAssistantMessage(reply);
+  } catch (error) {
+    console.error("Chat error:", error);
+
+    addAssistantMessage(
+      error instanceof Error
+        ? error.message
+        : "Sorry, I couldn't process your request right now."
+    );
+  } finally {
     setLoading(false);
   }
+}
+
 
 return (
   <div className="flex h-[80vh] flex-col rounded-3xl border bg-white shadow-sm">

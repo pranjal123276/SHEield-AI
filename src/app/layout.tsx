@@ -5,7 +5,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { AuthProvider } from "@/context/AuthContext";
 
-import RegisterSW from "@/components/pwa/RegisterSW";
+// import RegisterSW from "@/components/pwa/RegisterSW";
 import InstallPrompt from "@/components/pwa/InstallPrompt";
 import OfflineBanner from "@/components/pwa/OfflineBanner";
 
@@ -49,7 +49,7 @@ export default function RootLayout({
       <body>
         <AuthProvider>
 
-          <RegisterSW />
+          {/* <RegisterSW /> */}
 
           <OfflineBanner />
 

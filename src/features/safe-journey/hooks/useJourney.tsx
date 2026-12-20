@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,15 +10,38 @@ export function useJourney() {
     destination: "",
     status: "idle",
     eta: "",
-    latitude: 0,
-    longitude: 0,
+    latitude: undefined,
+    longitude: undefined,
+    routeCoordinates: [],
   });
 
-  const startJourney = () => {
-    setJourney((prev) => ({
-      ...prev,
+  const startJourney = (
+    start: string,
+    destination: string,
+    latitude?: number,
+    longitude?: number,
+    destinationLatitude?: number,
+    destinationLongitude?: number,
+    routeCoordinates?: [number, number][],
+    distanceKm?: number,
+    durationMin?: number
+  ) => {
+    setJourney({
+      start,
+      destination,
+      latitude,
+      longitude,
+      destinationLatitude,
+      destinationLongitude,
+      routeCoordinates: routeCoordinates ?? [],
+      distanceKm,
+      durationMin,
+      eta: durationMin !== undefined
+        ? `${Math.round(durationMin)} minutes`
+        : "",
       status: "active",
-    }));
+      startTime: new Date().toISOString(),
+    });
   };
 
   const completeJourney = () => {
@@ -31,9 +55,7 @@ export function useJourney() {
     alert("Emergency alert triggered!");
   };
 
-  const updateJourney = (
-    data: Partial<Journey>
-  ) => {
+  const updateJourney = (data: Partial<Journey>) => {
     setJourney((prev) => ({
       ...prev,
       ...data,

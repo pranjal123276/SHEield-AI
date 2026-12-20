@@ -1,54 +1,66 @@
+
 "use client";
 
 import { useState } from "react";
+import { searchPlace, getRoute } from "../services/location";
 
 interface JourneyFormProps {
   onStart: (
     start: string,
     destination: string,
     latitude?: number,
-    longitude?: number
+    longitude?: number,
+    destinationLatitude?: number,
+    destinationLongitude?: number,
+    routeCoordinates?: [number, number][],
+    distanceKm?: number,
+    durationMin?: number
   ) => void;
 }
 
-export default function JourneyForm({
-  onStart,
-}: JourneyFormProps) {
+export default function JourneyForm({ onStart }: JourneyFormProps) {
   const [start, setStart] = useState("");
   const [destination, setDestination] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function getCurrentLocation() {
-    if (!navigator.geolocation) {
-      setError("Geolocation is not supported.");
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        onStart(
-          start.trim(),
-          destination.trim(),
-          position.coords.latitude,
-          position.coords.longitude
-        );
-      },
-      () => {
-        setError("Unable to fetch current location.");
-      }
-    );
-  }
-
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     if (!start.trim() || !destination.trim()) {
-      setError("Please fill all fields.");
+      setError("Please enter both starting location and destination.");
       return;
     }
 
-    setError("");
-    getCurrentLocation();
+    try {
+      setLoading(true);
+      setError("");
+
+      const startPlace = await searchPlace(start.trim());
+      const destinationPlace = await searchPlace(destination.trim());
+
+      const route = await getRoute(startPlace, destinationPlace);
+
+      onStart(
+        startPlace.name,
+        destinationPlace.name,
+        startPlace.latitude,
+        startPlace.longitude,
+        destinationPlace.latitude,
+        destinationPlace.longitude,
+        route.coordinates,
+        route.distance,
+        route.duration
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to calculate journey. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -63,7 +75,7 @@ export default function JourneyForm({
       <div className="space-y-4">
         <input
           type="text"
-          placeholder="Starting Location"
+          placeholder="Starting Location (e.g. LDCE Ahmedabad)"
           value={start}
           onChange={(e) => setStart(e.target.value)}
           className="w-full rounded-xl border p-3 outline-none focus:border-blue-500"
@@ -71,23 +83,22 @@ export default function JourneyForm({
 
         <input
           type="text"
-          placeholder="Destination"
+          placeholder="Destination (e.g. Ahmedabad Railway Station)"
           value={destination}
           onChange={(e) => setDestination(e.target.value)}
           className="w-full rounded-xl border p-3 outline-none focus:border-blue-500"
         />
 
         {error && (
-          <p className="text-sm text-red-600">
-            {error}
-          </p>
+          <p className="text-sm text-red-600">{error}</p>
         )}
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-green-600 py-3 font-semibold text-white transition hover:bg-green-700"
+          disabled={loading}
+          className="w-full rounded-xl bg-green-600 py-3 font-semibold text-white transition hover:bg-green-700 disabled:opacity-60"
         >
-          Start Journey
+          {loading ? "Finding Route..." : "Start Journey"}
         </button>
       </div>
     </form>
