@@ -1,10 +1,23 @@
+
 "use client";
+
+import dynamic from "next/dynamic";
 
 import JourneyForm from "@/features/safe-journey/components/Journeyform";
 import JourneyStatus from "@/features/safe-journey/components/JourneyStatus";
-import JourneyMap from "@/features/safe-journey/components/JourneyMap";
-
 import { useJourney } from "@/features/safe-journey/hooks/useJourney";
+
+const JourneyMap = dynamic(
+  () => import("@/features/safe-journey/components/JourneyMap"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
+        Loading Safe Journey Map...
+      </div>
+    ),
+  }
+);
 
 export default function SafeJourneyPage() {
   const {
