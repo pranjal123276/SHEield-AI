@@ -1,11 +1,13 @@
+
 import { Clock, BookOpen } from "lucide-react";
 import { LearningItem } from "../types";
 
 interface Props {
   item: LearningItem;
+  onLearn: (item: LearningItem) => void;
 }
 
-export default function LearningCard({ item }: Props) {
+export default function LearningCard({ item, onLearn }: Props) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div className="h-40 bg-gradient-to-r from-pink-400 to-purple-500" />
@@ -21,9 +23,7 @@ export default function LearningCard({ item }: Props) {
           </span>
         </div>
 
-        <h3 className="text-xl font-bold">
-          {item.title}
-        </h3>
+        <h3 className="text-xl font-bold">{item.title}</h3>
 
         <p className="mt-2 text-sm text-slate-600">
           {item.description}
@@ -35,10 +35,16 @@ export default function LearningCard({ item }: Props) {
             {item.duration}
           </div>
 
-          <button className="flex items-center gap-2 rounded-xl bg-pink-600 px-4 py-2 text-white hover:bg-pink-700">
-            <BookOpen size={16} />
-            Learn
-          </button>
+         <button
+  onClick={() => {
+    console.log("Learn clicked:", item.title);
+    onLearn(item);
+  }}
+  className="flex items-center gap-2 rounded-xl bg-pink-600 px-4 py-2 text-white hover:bg-pink-700"
+>
+  <BookOpen size={16} />
+  Learn
+</button>
         </div>
       </div>
     </div>
